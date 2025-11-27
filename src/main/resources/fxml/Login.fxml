@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<!--
+    Tela de Login do Sistema
+    Design moderno e profissional
+-->
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.cleansoft.sistemastockvenda.controller.LoginController"
+            prefHeight="500.0" prefWidth="800.0"
+            styleClass="root">
+
+    <!-- Container Principal -->
+    <HBox alignment="CENTER" AnchorPane.bottomAnchor="0" AnchorPane.leftAnchor="0"
+          AnchorPane.rightAnchor="0" AnchorPane.topAnchor="0">
+
+        <!-- Lado Esquerdo - Informações -->
+        <VBox alignment="CENTER" spacing="20" styleClass="login-left-panel"
+              prefWidth="400" HBox.hgrow="ALWAYS">
+            <padding>
+                <Insets top="40" right="40" bottom="40" left="40"/>
+            </padding>
+
+            <Label text="Sistema de Gestão" styleClass="login-title">
+                <font>
+                    <Font name="System Bold" size="32"/>
+                </font>
+            </Label>
+
+            <Label text="Controlo e Vendas" styleClass="login-subtitle">
+                <font>
+                    <Font name="System" size="24"/>
+                </font>
+            </Label>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <VBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="✓ Controle de Estoque" styleClass="feature-text">
+                    <font>
+                        <Font size="14"/>
+                    </font>
+                </Label>
+                <Label text="✓ Gestão de Vendas" styleClass="feature-text">
+                    <font>
+                        <Font size="14"/>
+                    </font>
+                </Label>
+                <Label text="✓ Cadastro Simplificado" styleClass="feature-text">
+                    <font>
+                        <Font size="14"/>
+                    </font>
+                </Label>
+                <Label text="✓ Relatórios Detalhados" styleClass="feature-text">
+                    <font>
+                        <Font size="14"/>
+                    </font>
+                </Label>
+            </VBox>
+        </VBox>
+
+        <!-- Lado Direito - Formulário de Login -->
+        <VBox alignment="CENTER" spacing="25" styleClass="login-form-panel"
+              prefWidth="400" HBox.hgrow="ALWAYS">
+            <padding>
+                <Insets top="60" right="60" bottom="60" left="60"/>
+            </padding>
+
+            <Label text="Entrar no Sistema" styleClass="form-title">
+                <font>
+                    <Font name="System Bold" size="24"/>
+                </font>
+            </Label>
+
+            <VBox spacing="8">
+                <Label text="Usuário:" styleClass="form-label">
+                    <font>
+                        <Font size="13"/>
+                    </font>
+                </Label>
+                <TextField fx:id="txtUsuario" promptText="Digite seu usuário"
+                          styleClass="modern-textfield" prefHeight="40"/>
+            </VBox>
+
+            <VBox spacing="8">
+                <Label text="Senha:" styleClass="form-label">
+                    <font>
+                        <Font size="13"/>
+                    </font>
+                </Label>
+                <PasswordField fx:id="txtSenha" promptText="Digite sua senha"
+                              styleClass="modern-textfield" prefHeight="40"/>
+            </VBox>
+
+            <Region VBox.vgrow="ALWAYS" minHeight="20"/>
+
+            <Button fx:id="btnEntrar" text="ENTRAR" onAction="#handleEntrar"
+                    styleClass="btn-primary" prefHeight="45" maxWidth="Infinity">
+                <font>
+                    <Font name="System Bold" size="14"/>
+                </font>
+            </Button>
+
+            <Button fx:id="btnSair" text="Sair" onAction="#handleSair"
+                    styleClass="btn-text" prefHeight="35">
+                <font>
+                    <Font size="12"/>
+                </font>
+            </Button>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <Label text="v1.0 - 2025" styleClass="version-label">
+                <font>
+                    <Font size="11"/>
+                </font>
+            </Label>
+        </VBox>
+    </HBox>
+</AnchorPane>
+

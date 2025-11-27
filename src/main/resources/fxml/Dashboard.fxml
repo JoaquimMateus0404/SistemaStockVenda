@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<!--
+    Dashboard Principal do Sistema
+    Tela com menu lateral e área central para conteúdo
+-->
+<BorderPane fx:id="rootPane" xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.cleansoft.sistemastockvenda.controller.DashboardController"
+            prefHeight="700.0" prefWidth="1200.0">
+
+    <!-- TOPO - Cabeçalho -->
+    <top>
+        <VBox styleClass="header">
+            <HBox alignment="CENTER_LEFT" spacing="20">
+                <padding>
+                    <Insets top="10" right="20" bottom="10" left="20"/>
+                </padding>
+
+                <Label text="Sistema de Gestão de Vendas" styleClass="header-title">
+                    <font>
+                        <Font name="System Bold" size="24"/>
+                    </font>
+                </Label>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <VBox alignment="CENTER_RIGHT" spacing="2">
+                    <Label text="Usuário:" styleClass="user-info">
+                        <font>
+                            <Font size="11"/>
+                        </font>
+                    </Label>
+                    <Label fx:id="lblUsuario" text="Nome do Usuário" styleClass="user-info">
+                        <font>
+                            <Font name="System Bold" size="13"/>
+                        </font>
+                    </Label>
+                    <Label fx:id="lblNivelAcesso" text="ADMINISTRADOR" styleClass="user-info">
+                        <font>
+                            <Font size="11"/>
+                        </font>
+                    </Label>
+                </VBox>
+            </HBox>
+
+            <!-- Menu Bar -->
+            <MenuBar>
+                <!-- Menu Vendas -->
+                <Menu text="Vendas">
+                    <MenuItem text="Nova Venda" onAction="#handleNovaVenda"/>
+                    <MenuItem text="Histórico de Vendas" onAction="#handleHistoricoVendas"/>
+                </Menu>
+
+                <!-- Menu Produtos -->
+                <Menu text="Produtos">
+                    <MenuItem text="Gerenciar Produtos" onAction="#handleProdutos"/>
+                    <MenuItem text="Categorias" onAction="#handleCategorias"/>
+                    <SeparatorMenuItem/>
+                    <MenuItem text="Estoque Baixo" onAction="#handleEstoqueBaixo"/>
+                </Menu>
+
+                <!-- Menu Cadastros -->
+                <Menu text="Cadastros">
+                    <MenuItem text="Clientes" onAction="#handleClientes"/>
+                    <MenuItem text="Fornecedores" onAction="#handleFornecedores"/>
+                </Menu>
+
+                <!-- Menu Relatórios -->
+                <Menu text="Relatórios">
+                    <MenuItem text="Relatórios Gerenciais" onAction="#handleRelatorios"/>
+                </Menu>
+
+                <!-- Menu Sistema -->
+                <Menu text="Sistema">
+                    <MenuItem text="Usuários" onAction="#handleUsuarios"/>
+                    <SeparatorMenuItem/>
+                    <MenuItem text="Sobre" onAction="#handleSobre"/>
+                    <MenuItem text="Sair" onAction="#handleSair"/>
+                </Menu>
+            </MenuBar>
+        </VBox>
+    </top>
+
+    <!-- ESQUERDA - Navegação Rápida (Sidebar) -->
+    <left>
+        <VBox spacing="5" styleClass="sidebar" prefWidth="200">
+            <padding>
+                <Insets top="20" right="10" bottom="20" left="10"/>
+            </padding>
+
+            <Label text="NAVEGAÇÃO RÁPIDA" style="-fx-text-fill: #95a5a6; -fx-font-size: 11; -fx-font-weight: bold;">
+                <padding>
+                    <Insets bottom="10"/>
+                </padding>
+            </Label>
+
+            <Button text="🛒 Nova Venda" onAction="#handleNovaVenda"
+                    styleClass="sidebar-button" maxWidth="Infinity">
+                <font>
+                    <Font size="13"/>
+                </font>
+            </Button>
+
+            <Button text="📦 Produtos" onAction="#handleProdutos"
+                    styleClass="sidebar-button" maxWidth="Infinity">
+                <font>
+                    <Font size="13"/>
+                </font>
+            </Button>
+
+            <Button text="👥 Clientes" onAction="#handleClientes"
+                    styleClass="sidebar-button" maxWidth="Infinity">
+                <font>
+                    <Font size="13"/>
+                </font>
+            </Button>
+
+            <Button text="🏢 Fornecedores" onAction="#handleFornecedores"
+                    styleClass="sidebar-button" maxWidth="Infinity">
+                <font>
+                    <Font size="13"/>
+                </font>
+            </Button>
+
+            <Separator>
+                <padding>
+                    <Insets top="10" bottom="10"/>
+                </padding>
+            </Separator>
+
+            <Button text="📊 Relatórios" onAction="#handleRelatorios"
+                    styleClass="sidebar-button" maxWidth="Infinity">
+                <font>
+                    <Font size="13"/>
+                </font>
+            </Button>
+
+            <Button text="⚠️ Estoque " onAction="#handleEstoqueBaixo"
+                    styleClass="sidebar-button" maxWidth="Infinity">
+                <font>
+                    <Font size="13"/>
+                </font>
+            </Button>
+
+            <Button text="📋 Histórico" onAction="#handleHistoricoVendas"
+                    styleClass="sidebar-button" maxWidth="Infinity">
+                <font>
+                    <Font size="13"/>
+                </font>
+            </Button>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <Button text="🚪 Sair" onAction="#handleSair"
+                    styleClass="sidebar-button" maxWidth="Infinity">
+                <font>
+                    <Font size="13"/>
+                </font>
+            </Button>
+        </VBox>
+    </left>
+
+    <!-- CENTRO - Área de Conteúdo Dinâmico -->
+    <center>
+        <StackPane fx:id="contentArea" style="-fx-background-color: #ecf0f1;">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <!-- O conteúdo será carregado aqui dinamicamente -->
+            <Label text="Bem-vindo ao Sistema de Gestão de Vendas"
+                   style="-fx-font-size: 20; -fx-text-fill: #7f8c8d;"/>
+        </StackPane>
+    </center>
+
+    <!-- RODAPÉ -->
+    <bottom>
+        <HBox alignment="CENTER" spacing="20" style="-fx-background-color: #2c3e50; -fx-padding: 10;">
+            <Label text="Sistema de Gestão de Vendas v1.0"
+                   style="-fx-text-fill: white; -fx-font-size: 11;"/>
+            <Label text="•" style="-fx-text-fill: white;"/>
+            <Label text="© 2025 - Todos os direitos reservados"
+                   style="-fx-text-fill: white; -fx-font-size: 11;"/>
+        </HBox>
+    </bottom>
+</BorderPane>
+

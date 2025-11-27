@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<ScrollPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.cleansoft.sistemastockvenda.controller.RelatoriosController"
+            fitToWidth="true"
+            fitToHeight="true"
+            style="-fx-background-color: #ecf0f1;">
+
+    <VBox spacing="15" style="-fx-background-color: #ecf0f1;">
+        <padding>
+            <Insets top="10" right="10" bottom="10" left="10"/>
+        </padding>
+
+        <!-- ========== CABEÇALHO ========== -->
+        <HBox alignment="CENTER_LEFT" spacing="15"
+              style="-fx-background-color: white; -fx-padding: 20; -fx-background-radius: 10; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);">
+            <Label text="📊" style="-fx-font-size: 32;"/>
+            <VBox>
+                <Label text="RELATÓRIOS GERENCIAIS"
+                       style="-fx-font-size: 22; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                <Label text="Análises, gráficos e indicadores de desempenho"
+                       style="-fx-font-size: 12; -fx-text-fill: #7f8c8d;"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="btnExportar" text="📥 EXPORTAR"
+                    onAction="#exportarRelatorio"
+                    style="-fx-background-color: #9b59b6; -fx-text-fill: white; -fx-font-size: 14; -fx-font-weight: bold; -fx-padding: 12 24; -fx-background-radius: 8;">
+                <tooltip><Tooltip text="Exportar relatório (PDF/Excel)"/></tooltip>
+            </Button>
+        </HBox>
+
+        <!-- ========== PAINEL DE FILTROS ========== -->
+        <VBox spacing="10"
+              style="-fx-background-color: white; -fx-padding: 15; -fx-background-radius: 10; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);">
+
+            <Label text="📅 PERÍODO DE ANÁLISE"
+                   style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <!-- Seletores de Data -->
+                <VBox spacing="5">
+                    <Label text="Data Início:" style="-fx-font-size: 11; -fx-text-fill: #7f8c8d;"/>
+                    <DatePicker fx:id="dtInicio" promptText="Selecione..."
+                               style="-fx-pref-width: 150;"/>
+                </VBox>
+
+                <Label text="até" style="-fx-font-size: 14; -fx-text-fill: #7f8c8d; -fx-padding: 20 0 0 0;"/>
+
+                <VBox spacing="5">
+                    <Label text="Data Fim:" style="-fx-font-size: 11; -fx-text-fill: #7f8c8d;"/>
+                    <DatePicker fx:id="dtFim" promptText="Selecione..."
+                               style="-fx-pref-width: 150;"/>
+                </VBox>
+
+                <Separator orientation="VERTICAL" style="-fx-padding: 15 0 0 0;"/>
+
+                <!-- Atalhos Rápidos -->
+                <VBox spacing="5">
+                    <Label text="Atalhos Rápidos:" style="-fx-font-size: 11; -fx-text-fill: #7f8c8d;"/>
+                    <HBox spacing="5">
+                        <Button text="Hoje" onAction="#setHoje"
+                                style="-fx-font-size: 11; -fx-padding: 5 10;"/>
+                        <Button text="Ontem" onAction="#setOntem"
+                                style="-fx-font-size: 11; -fx-padding: 5 10;"/>
+                        <Button text="7 Dias" onAction="#setUltimos7Dias"
+                                style="-fx-font-size: 11; -fx-padding: 5 10;"/>
+                        <Button text="30 Dias" onAction="#setUltimos30Dias"
+                                style="-fx-font-size: 11; -fx-padding: 5 10;"/>
+                        <Button text="Mês Atual" onAction="#setMesAtual"
+                                style="-fx-font-size: 11; -fx-padding: 5 10;"/>
+                    </HBox>
+                </VBox>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <!-- Botão Gerar -->
+                <VBox spacing="5">
+                    <Label text=" " style="-fx-font-size: 11;"/>
+                    <Button fx:id="btnGerar" text="🔍 GERAR RELATÓRIO"
+                            onAction="#gerarRelatorio"
+                            style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-size: 14; -fx-font-weight: bold; -fx-padding: 10 20; -fx-background-radius: 5;">
+                        <tooltip><Tooltip text="Gerar relatório do período"/></tooltip>
+                    </Button>
+                </VBox>
+            </HBox>
+        </VBox>
+
+        <!-- ========== PAINEL DE RELATÓRIO (Oculto inicialmente) ========== -->
+        <VBox fx:id="painelRelatorio" spacing="15" visible="true">
+
+            <!-- ========== CARDS DE RESUMO ========== -->
+            <GridPane hgap="15" vgap="15">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="25"/>
+                    <ColumnConstraints percentWidth="25"/>
+                    <ColumnConstraints percentWidth="25"/>
+                    <ColumnConstraints percentWidth="25"/>
+                </columnConstraints>
+
+                <!-- Card 1: Total de Vendas -->
+                <VBox GridPane.columnIndex="0" spacing="10" alignment="CENTER"
+                      style="-fx-background-color: linear-gradient(to bottom right, #3498db, #2980b9); -fx-padding: 20; -fx-background-radius: 10; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 8, 0, 0, 3);">
+                    <Label text="💰 TOTAL DE VENDAS"
+                           style="-fx-font-size: 12; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                    <Label fx:id="lblTotalVendas" text="R$ 0,00"
+                           style="-fx-font-size: 32; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                    <Label text="no período selecionado"
+                           style="-fx-font-size: 10; -fx-text-fill: #ecf0f1;"/>
+                </VBox>
+
+                <!-- Card 2: Ticket Médio -->
+                <VBox GridPane.columnIndex="1" spacing="10" alignment="CENTER"
+                      style="-fx-background-color: linear-gradient(to bottom right, #27ae60, #229954); -fx-padding: 20; -fx-background-radius: 10; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 8, 0, 0, 3);">
+                    <Label text="📈 TICKET MÉDIO"
+                           style="-fx-font-size: 12; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                    <Label fx:id="lblTicketMedio" text="R$ 0,00"
+                           style="-fx-font-size: 32; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                    <Label text="valor médio por venda"
+                           style="-fx-font-size: 10; -fx-text-fill: #ecf0f1;"/>
+                </VBox>
+
+                <!-- Card 3: Produtos Vendidos -->
+                <VBox GridPane.columnIndex="2" spacing="10" alignment="CENTER"
+                      style="-fx-background-color: linear-gradient(to bottom right, #e67e22, #d35400); -fx-padding: 20; -fx-background-radius: 10; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 8, 0, 0, 3);">
+                    <Label text="📦 PRODUTOS VENDIDOS"
+                           style="-fx-font-size: 12; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                    <Label fx:id="lblProdutosMaisVendidos" text="0"
+                           style="-fx-font-size: 32; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                    <Label text="produtos diferentes"
+                           style="-fx-font-size: 10; -fx-text-fill: #ecf0f1;"/>
+                </VBox>
+
+                <!-- Card 4: Lucro Estimado -->
+                <VBox GridPane.columnIndex="3" spacing="10" alignment="CENTER"
+                      style="-fx-background-color: linear-gradient(to bottom right, #9b59b6, #8e44ad); -fx-padding: 20; -fx-background-radius: 10; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 8, 0, 0, 3);" >
+                    <Label text="💎 LUCRO ESTIMADO"
+                           style="-fx-font-size: 12; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                    <Label fx:id="lblLucroEstimado" text="R$ 0,00"
+                           style="-fx-font-size: 32; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                    <Label text="margem de lucro"
+                           style="-fx-font-size: 10; -fx-text-fill: #ecf0f1;"/>
+                </VBox>
+            </GridPane>
+
+            <!-- ========== GRÁFICOS - LINHA 1 ========== -->
+            <GridPane hgap="15" vgap="15">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="66.66"/>
+                    <ColumnConstraints percentWidth="33.33"/>
+                </columnConstraints>
+
+                <!-- Gráfico de Linha: Evolução de Vendas -->
+                <VBox GridPane.columnIndex="0" spacing="10"
+                      style="-fx-background-color: white; -fx-padding: 15; -fx-background-radius: 10; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);" minHeight="400" prefHeight="500">
+                    <Label text="📈 EVOLUÇÃO DE VENDAS"
+                           style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                    <Separator/>
+                    <LineChart fx:id="chartVendasPeriodo" prefHeight="300" animated="true"
+                              legendVisible="true">
+                        <xAxis>
+                            <CategoryAxis label="Período" side="BOTTOM"/>
+                        </xAxis>
+                        <yAxis>
+                            <NumberAxis label="Valor (R$)" side="LEFT"/>
+                        </yAxis>
+                    </LineChart>
+                </VBox>
+
+                <!-- Gráfico de Pizza: Formas de Pagamento -->
+                <VBox GridPane.columnIndex="1" spacing="10"
+                      style="-fx-background-color: white; -fx-padding: 15; -fx-background-radius: 10; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);" minHeight="400" prefHeight="500">
+                    <Label text="💳 FORMAS DE PAGAMENTO"
+                           style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                    <Separator/>
+                    <PieChart fx:id="chartVendasPorFormaPagamento" prefHeight="300"
+                             legendVisible="true" animated="true"/>
+                </VBox>
+            </GridPane>
+
+            <!-- ========== GRÁFICOS - LINHA 2 ========== -->
+            <GridPane hgap="15" vgap="15">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="50"/>
+                    <ColumnConstraints percentWidth="50"/>
+                </columnConstraints>
+
+                <!-- Gráfico de Barras: Produtos Mais Vendidos -->
+                <VBox GridPane.columnIndex="0" spacing="10"
+                      style="-fx-background-color: white; -fx-padding: 15; -fx-background-radius: 10; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);" minHeight="400" prefHeight="500">
+                    <Label text="🏆 TOP 10 PRODUTOS MAIS VENDIDOS"
+                           style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                    <Separator/>
+                    <BarChart fx:id="chartProdutosMaisVendidos" prefHeight="300"
+                             legendVisible="false" animated="true">
+                        <xAxis>
+                            <CategoryAxis label="Produtos" side="BOTTOM"/>
+                        </xAxis>
+                        <yAxis>
+                            <NumberAxis label="Quantidade Vendida" side="LEFT"/>
+                        </yAxis>
+                    </BarChart>
+                </VBox>
+
+                <!-- Gráfico de Área: Evolução do Lucro -->
+                <VBox GridPane.columnIndex="1" spacing="10"
+                      style="-fx-background-color: white; -fx-padding: 15; -fx-background-radius: 10; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);" minHeight="400" prefHeight="500">
+                    <Label text="💎 EVOLUÇÃO DO LUCRO"
+                           style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                    <Separator/>
+                    <AreaChart fx:id="chartLucroPeriodo" prefHeight="300"
+                              legendVisible="true" animated="true">
+                        <xAxis>
+                            <CategoryAxis label="Período" side="BOTTOM"/>
+                        </xAxis>
+                        <yAxis>
+                            <NumberAxis label="Lucro (R$)" side="LEFT"/>
+                        </yAxis>
+                    </AreaChart>
+                </VBox>
+            </GridPane>
+
+            <!-- ========== TABELA DE VENDAS DETALHADAS ========== -->
+            <VBox spacing="10"
+                  style="-fx-background-color: white; -fx-padding: 15; -fx-background-radius: 10; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);" minHeight="400" prefHeight="500">
+
+                <Label text="📋 RESUMO DIÁRIO DE VENDAS"
+                       style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+
+                <Separator/>
+
+                <TableView fx:id="tableVendas" prefHeight="250"
+                          style="-fx-font-size: 12;">
+                    <columns>
+                        <TableColumn fx:id="colData" text="DATA" prefWidth="150"
+                                   style="-fx-alignment: CENTER;"/>
+                        <TableColumn fx:id="colNumVendas" text="Nº VENDAS" prefWidth="120"
+                                   style="-fx-alignment: CENTER;"/>
+                        <TableColumn fx:id="colValorTotal" text="VALOR TOTAL" prefWidth="150"
+                                   style="-fx-alignment: CENTER-RIGHT;"/>
+                        <TableColumn fx:id="colTicketMedio" text="TICKET MÉDIO" prefWidth="150"
+                                   style="-fx-alignment: CENTER-RIGHT;"/>
+                    </columns>
+                    <placeholder>
+                        <VBox alignment="CENTER" spacing="10" style="-fx-padding: 40;">
+                            <Label text="📊" style="-fx-font-size: 48; -fx-opacity: 0.3;"/>
+                            <Label text="Nenhuma venda no período"
+                                   style="-fx-font-size: 16; -fx-text-fill: #7f8c8d;"/>
+                            <Label text="Selecione outro período ou realize vendas"
+                                   style="-fx-font-size: 12; -fx-text-fill: #95a5a6;"/>
+                        </VBox>
+                    </placeholder>
+                </TableView>
+            </VBox>
+
+            <!-- ========== INFORMAÇÕES ADICIONAIS ========== -->
+            <HBox alignment="CENTER" spacing="10"
+                  style="-fx-background-color: white; -fx-padding: 15; -fx-background-radius: 10; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);">
+                <Label text="💡 Dica:" style="-fx-text-fill: #3498db; -fx-font-size: 11; -fx-font-weight: bold;"/>
+                <Label text="Use os atalhos rápidos para análises frequentes • Os gráficos são interativos"
+                       style="-fx-text-fill: #7f8c8d; -fx-font-size: 11; -fx-font-style: italic;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label text="📊 Relatório gerado automaticamente"
+                       style="-fx-text-fill: #27ae60; -fx-font-size: 11; -fx-font-weight: bold;"/>
+            </HBox>
+
+        </VBox>
+
+    </VBox>
+
+</ScrollPane>
+

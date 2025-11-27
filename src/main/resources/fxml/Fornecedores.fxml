@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      spacing="15" style="-fx-background-color: #ecf0f1;">
+    <padding>
+        <Insets top="10" right="10" bottom="10" left="10"/>
+    </padding>
+
+    <HBox alignment="CENTER_LEFT">
+        <Label text="🏢 Gerenciamento de Fornecedores" styleClass="header-title">
+            <font>
+                <Font name="System Bold" size="22"/>
+            </font>
+        </Label>
+    </HBox>
+
+    <Label text="Esta funcionalidade está em desenvolvimento..."
+           style="-fx-font-size: 16; -fx-text-fill: #7f8c8d;"/>
+</VBox>
+

@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<!--
+    Tela de Gerenciamento de Produtos
+-->
+<ScrollPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.cleansoft.sistemastockvenda.controller.ProdutosController"
+            fitToWidth="true" fitToHeight="true"
+            style="-fx-background-color: #ecf0f1;">
+
+<VBox spacing="15" style="-fx-background-color: #ecf0f1;">
+
+    <padding>
+        <Insets top="10" right="10" bottom="10" left="10"/>
+    </padding>
+
+    <!-- Título -->
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <Label text="📦 Gerenciamento de Produtos" styleClass="header-title">
+            <font>
+                <Font name="System Bold" size="22"/>
+            </font>
+        </Label>
+    </HBox>
+
+    <!-- Formulário de Cadastro -->
+    <VBox spacing="10" styleClass="card">
+        <Label text="Dados do Produto" styleClass="card-title">
+            <font>
+                <Font name="System Bold" size="16"/>
+            </font>
+        </Label>
+
+        <Separator/>
+
+        <!-- Linha 1 -->
+        <HBox spacing="10">
+            <VBox spacing="5" HBox.hgrow="ALWAYS">
+                <Label text="Nome do Produto *">
+                    <font>
+                        <Font size="12" name="System Bold"/>
+                    </font>
+                </Label>
+                <TextField fx:id="txtNome" promptText="Digite o nome do produto"
+                          styleClass="modern-textfield"/>
+            </VBox>
+
+            <VBox spacing="5" prefWidth="200">
+                <Label text="Categoria">
+                    <font>
+                        <Font size="12" name="System Bold"/>
+                    </font>
+                </Label>
+                <ComboBox fx:id="cmbCategoria" promptText="Selecione"
+                         maxWidth="Infinity" prefHeight="35"/>
+            </VBox>
+        </HBox>
+
+        <!-- Linha 2 -->
+        <HBox spacing="10">
+            <VBox spacing="5" HBox.hgrow="ALWAYS">
+                <Label text="Descrição">
+                    <font>
+                        <Font size="12" name="System Bold"/>
+                    </font>
+                </Label>
+                <TextArea fx:id="txtDescricao" promptText="Digite uma descrição (opcional)"
+                         prefRowCount="2"/>
+            </VBox>
+        </HBox>
+
+        <!-- Linha 3 - Valores -->
+        <HBox spacing="10">
+            <VBox spacing="5" HBox.hgrow="ALWAYS">
+                <Label text="Preço de Custo *">
+                    <font>
+                        <Font size="12" name="System Bold"/>
+                    </font>
+                </Label>
+                <TextField fx:id="txtPrecoCusto" promptText="0.00"
+                          styleClass="modern-textfield"/>
+            </VBox>
+
+            <VBox spacing="5" HBox.hgrow="ALWAYS">
+                <Label text="Preço de Venda *">
+                    <font>
+                        <Font size="12" name="System Bold"/>
+                    </font>
+                </Label>
+                <TextField fx:id="txtPrecoVenda" promptText="0.00"
+                          styleClass="modern-textfield"/>
+            </VBox>
+
+            <VBox spacing="5" prefWidth="120">
+                <Label text="Quantidade *">
+                    <font>
+                        <Font size="12" name="System Bold"/>
+                    </font>
+                </Label>
+                <TextField fx:id="txtQuantidade" promptText="0"
+                          styleClass="modern-textfield"/>
+            </VBox>
+
+            <VBox spacing="5" prefWidth="120">
+                <Label text="Estoque Mínimo *">
+                    <font>
+                        <Font size="12" name="System Bold"/>
+                    </font>
+                </Label>
+                <TextField fx:id="txtEstoqueMinimo" promptText="5"
+                          styleClass="modern-textfield"/>
+            </VBox>
+        </HBox>
+
+        <!-- Linha 4 - Fornecedor -->
+        <HBox spacing="10">
+            <VBox spacing="5" HBox.hgrow="ALWAYS">
+                <Label text="Fornecedor">
+                    <font>
+                        <Font size="12" name="System Bold"/>
+                    </font>
+                </Label>
+                <ComboBox fx:id="cmbFornecedor" promptText="Selecione o fornecedor"
+                         maxWidth="Infinity" prefHeight="35"/>
+            </VBox>
+        </HBox>
+
+        <!-- Botões de Ação -->
+        <HBox spacing="10" alignment="CENTER_RIGHT">
+            <padding>
+                <Insets top="10"/>
+            </padding>
+
+            <Button fx:id="btnNovo" text="Novo" onAction="#handleNovo"
+                    styleClass="btn-primary" prefWidth="100">
+                <font>
+                    <Font size="12" name="System Bold"/>
+                </font>
+            </Button>
+
+            <Button fx:id="btnSalvar" text="Salvar" onAction="#handleSalvar"
+                    styleClass="btn-success" prefWidth="100">
+                <font>
+                    <Font size="12" name="System Bold"/>
+                </font>
+            </Button>
+
+            <Button fx:id="btnCancelar" text="Cancelar" onAction="#handleCancelar"
+                    styleClass="btn-secondary" prefWidth="100">
+                <font>
+                    <Font size="12"/>
+                </font>
+            </Button>
+        </HBox>
+    </VBox>
+
+    <!-- Lista de Produtos -->
+    <VBox spacing="10" styleClass="card" VBox.vgrow="ALWAYS" minHeight="600" prefHeight="500">
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <Label text="Lista de Produtos" styleClass="card-title">
+                <font>
+                    <Font name="System Bold" size="16"/>
+                </font>
+            </Label>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <TextField fx:id="txtBuscar" promptText="🔍 Buscar produto..."
+                      prefWidth="300" styleClass="modern-textfield"/>
+        </HBox>
+
+        <Separator/>
+
+        <!-- Tabela de Produtos -->
+        <TableView fx:id="tableProdutos" VBox.vgrow="ALWAYS" minHeight="200" prefHeight="300">
+            <columns>
+                <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+                <TableColumn fx:id="colNome" text="Nome" prefWidth="250"/>
+                <TableColumn fx:id="colCategoria" text="Categoria" prefWidth="150"/>
+                <TableColumn fx:id="colPrecoVenda" text="Preço Venda" prefWidth="120"/>
+                <TableColumn fx:id="colEstoque" text="Estoque" prefWidth="100"/>
+                <TableColumn fx:id="colStatus" text="Status" prefWidth="100"/>
+            </columns>
+            <columnResizePolicy>
+                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+            </columnResizePolicy>
+        </TableView>
+
+        <!-- Botões de Ação da Tabela -->
+        <HBox spacing="10" alignment="CENTER_RIGHT">
+            <Button fx:id="btnEditar" text="Editar" onAction="#handleEditar"
+                    styleClass="btn-primary" prefWidth="100">
+                <font>
+                    <Font size="12"/>
+                </font>
+            </Button>
+
+            <Button fx:id="btnExcluir" text="Excluir" onAction="#handleExcluir"
+                    styleClass="btn-danger" prefWidth="100">
+                <font>
+                    <Font size="12"/>
+                </font>
+            </Button>
+        </HBox>
+    </VBox>
+</VBox>
+</ScrollPane>
+

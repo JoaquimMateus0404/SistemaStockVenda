@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.cleansoft.sistemastockvenda.controller.NovaVendaController"
+            style="-fx-background-color: #ecf0f1;">
+
+    <!-- ========== TOPO - CABEÇALHO COM AÇÕES PRINCIPAIS ========== -->
+    <top>
+        <VBox spacing="0">
+            <!-- Cabeçalho Principal -->
+            <HBox alignment="CENTER_LEFT" spacing="15"
+                  style="-fx-background-color: linear-gradient(to right, #2c3e50, #34495e); -fx-padding: 20;">
+                <Label text="🛒" style="-fx-font-size: 32;"/>
+                <VBox>
+                    <Label text="PONTO DE VENDA"
+                           style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                    <Label text="Sistema de Gestão de Vendas"
+                           style="-fx-font-size: 12; -fx-text-fill: #ecf0f1;"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <!-- Botão Principal - Adicionar Produto -->
+                <Button fx:id="btnBuscarProduto" text="➕ ADICIONAR PRODUTO"
+                        onAction="#abrirBuscaProduto"
+                        style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-size: 16; -fx-font-weight: bold; -fx-padding: 15 30; -fx-background-radius: 8; -fx-cursor: hand;">
+                    <tooltip>
+                        <Tooltip text="Clique para buscar e adicionar produtos ao carrinho (F1)"/>
+                    </tooltip>
+                </Button>
+            </HBox>
+
+            <!-- Barra de Informações -->
+            <HBox alignment="CENTER_LEFT" spacing="20"
+                  style="-fx-background-color: #34495e; -fx-padding: 10 20;">
+                <Label text="📦 CARRINHO:" style="-fx-text-fill: #ecf0f1; -fx-font-size: 12; -fx-font-weight: bold;"/>
+                <Label fx:id="lblItensCarrinho" text="0 item(ns) • 0 unidade(s)"
+                       style="-fx-text-fill: #3498db; -fx-font-size: 12; -fx-font-weight: bold;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label text="💡 Dica: Duplo clique no item para editar quantidade"
+                       style="-fx-text-fill: #95a5a6; -fx-font-size: 11; -fx-font-style: italic;"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- ========== CENTRO - CARRINHO DE COMPRAS (COM SCROLL) ========== -->
+    <center>
+        <ScrollPane fitToWidth="true" fitToHeight="true"
+                    style="-fx-background-color: transparent;">
+            <VBox spacing="0" style="-fx-padding: 15;">
+
+                <!-- Painel do Carrinho -->
+                <VBox spacing="10" VBox.vgrow="ALWAYS"
+                      style="-fx-background-color: white; -fx-background-radius: 10; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 10, 0, 0, 3); -fx-padding: 20;">
+
+                    <!-- Título e Ações -->
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label text="🛒 ITENS DO CARRINHO"
+                               style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+
+                        <!-- Botões de Ação do Carrinho -->
+                        <Button fx:id="btnRemover" text="🗑️ Remover"
+                                onAction="#removerDoCarrinho"
+                                style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-padding: 8 16; -fx-background-radius: 5;">
+                            <tooltip><Tooltip text="Remover item selecionado do carrinho"/></tooltip>
+                        </Button>
+                        <Button fx:id="btnLimpar" text="🔄 Limpar Tudo"
+                                onAction="#limparCarrinho"
+                                style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-padding: 8 16; -fx-background-radius: 5;">
+                            <tooltip><Tooltip text="Limpar todos os itens do carrinho"/></tooltip>
+                        </Button>
+                    </HBox>
+
+                    <Separator/>
+
+                    <!-- Tabela do Carrinho -->
+                    <TableView fx:id="tableCarrinho" VBox.vgrow="ALWAYS" prefHeight="400"
+                              style="-fx-font-size: 13;">
+                        <columns>
+                            <TableColumn fx:id="colItemNome" text="PRODUTO" prefWidth="350" sortable="false"/>
+                            <TableColumn fx:id="colItemQtd" text="QTD" prefWidth="100" sortable="false"
+                                       style="-fx-alignment: CENTER;"/>
+                            <TableColumn fx:id="colItemPreco" text="PREÇO UNIT." prefWidth="150" sortable="false"
+                                       style="-fx-alignment: CENTER-RIGHT;"/>
+                            <TableColumn fx:id="colItemSubtotal" text="SUBTOTAL" prefWidth="150" sortable="false"
+                                       style="-fx-alignment: CENTER-RIGHT;"/>
+                        </columns>
+                        <placeholder>
+                            <VBox alignment="CENTER" spacing="10" style="-fx-padding: 40;">
+                                <Label text="🛒" style="-fx-font-size: 48; -fx-opacity: 0.3;"/>
+                                <Label text="Carrinho vazio"
+                                       style="-fx-font-size: 16; -fx-text-fill: #7f8c8d;"/>
+                                <Label text="Clique em 'ADICIONAR PRODUTO' para começar"
+                                       style="-fx-font-size: 12; -fx-text-fill: #95a5a6;"/>
+                            </VBox>
+                        </placeholder>
+                    </TableView>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+
+    <!-- ========== DIREITA - PAINEL DE PAGAMENTO (COM SCROLL) ========== -->
+    <right>
+        <ScrollPane fitToWidth="true" fitToHeight="true"
+                    style="-fx-background-color: transparent;">
+            <VBox spacing="15" prefWidth="400" style="-fx-padding: 15 15 15 0;">
+
+                <!-- ========== PAINEL DE CLIENTE ========== -->
+                <VBox spacing="10"
+                      style="-fx-background-color: white; -fx-background-radius: 10; -fx-padding: 15; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);">
+                    <Label text="👤 CLIENTE"
+                           style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                    <HBox spacing="10">
+                        <ComboBox fx:id="cmbCliente" HBox.hgrow="ALWAYS"
+                                 style="-fx-font-size: 12; -fx-pref-height: 35;"/>
+                        <Button fx:id="btnNovoCliente" text="➕"
+                                onAction="#cadastrarNovoCliente"
+                                style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-size: 16; -fx-pref-width: 40; -fx-pref-height: 35; -fx-background-radius: 5;">
+                            <tooltip><Tooltip text="Cadastrar novo cliente"/></tooltip>
+                        </Button>
+                    </HBox>
+                    <Label text="(opcional)"
+                           style="-fx-text-fill: #7f8c8d; -fx-font-size: 10; -fx-font-style: italic;"/>
+                </VBox>
+
+                <!-- ========== PAINEL DE TOTAIS ========== -->
+                <VBox spacing="15"
+                      style="-fx-background-color: white; -fx-background-radius: 10; -fx-padding: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);">
+
+                    <Label text="💰 RESUMO DA VENDA"
+                           style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+
+                    <Separator/>
+
+                    <!-- Subtotal -->
+                    <HBox alignment="CENTER">
+                        <Label text="Subtotal:"
+                               style="-fx-font-size: 13; -fx-text-fill: #34495e;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="lblSubtotal" text="R$ 0,00"
+                               style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #34495e;"/>
+                    </HBox>
+
+                    <!-- Desconto -->
+                    <VBox spacing="5">
+                        <Label text="Desconto (R$):"
+                               style="-fx-font-size: 13; -fx-text-fill: #34495e;"/>
+                        <TextField fx:id="txtDesconto" promptText="0.00" text="0.00"
+                                  style="-fx-font-size: 14; -fx-pref-height: 35; -fx-alignment: center-right;"/>
+                        <HBox alignment="CENTER">
+                            <Label text="Desconto aplicado:"
+                                   style="-fx-font-size: 11; -fx-text-fill: #e74c3c; -fx-font-style: italic;"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Label fx:id="lblDesconto" text="R$ 0,00"
+                                   style="-fx-font-size: 11; -fx-text-fill: #e74c3c; -fx-font-style: italic;"/>
+                        </HBox>
+                    </VBox>
+
+                    <Separator style="-fx-background-color: #27ae60; -fx-pref-height: 2;"/>
+
+                    <!-- Total -->
+                    <VBox alignment="CENTER" spacing="5"
+                         style="-fx-background-color: #ecf9f2; -fx-padding: 15; -fx-background-radius: 8;">
+                        <Label text="TOTAL A PAGAR"
+                               style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #27ae60;"/>
+                        <Label fx:id="lblTotal" text="R$ 0,00"
+                               style="-fx-font-size: 32; -fx-font-weight: bold; -fx-text-fill: #27ae60;"/>
+                    </VBox>
+
+                    <Separator/>
+
+                    <!-- Forma de Pagamento -->
+                    <VBox spacing="5">
+                        <Label text="💳 FORMA DE PAGAMENTO"
+                               style="-fx-font-size: 13; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                        <ComboBox fx:id="cmbFormaPagamento" maxWidth="Infinity"
+                                 style="-fx-font-size: 12; -fx-pref-height: 35;"/>
+                    </VBox>
+
+                    <!-- Observações -->
+                    <VBox spacing="5">
+                        <Label text="📝 OBSERVAÇÕES"
+                               style="-fx-font-size: 13; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                        <TextArea fx:id="txtObservacoes"
+                                 promptText="Observações sobre a venda..."
+                                 prefHeight="80"
+                                 wrapText="true"
+                                 style="-fx-font-size: 11;"/>
+                    </VBox>
+
+                    <Separator/>
+
+                    <!-- Botão Finalizar -->
+                    <Button fx:id="btnFinalizar" text="✅ FINALIZAR VENDA"
+                            onAction="#finalizarVenda"
+                            maxWidth="Infinity"
+                            style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-size: 18; -fx-font-weight: bold; -fx-padding: 18; -fx-background-radius: 8; -fx-cursor: hand;">
+                        <tooltip><Tooltip text="Finalizar e registrar a venda (F2)"/></tooltip>
+                    </Button>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </right>
+
+    <!-- ========== RODAPÉ ========== -->
+    <bottom>
+        <HBox alignment="CENTER" spacing="20"
+              style="-fx-background-color: linear-gradient(to right, #34495e, #2c3e50); -fx-padding: 12;">
+            <Label text="📌 Sistema de Gestão de Vendas - PDV"
+                   style="-fx-text-fill: white; -fx-font-size: 11; -fx-font-weight: bold;"/>
+            <Separator orientation="VERTICAL" style="-fx-background-color: #7f8c8d;"/>
+            <Label text="F1 - Buscar Produto"
+                   style="-fx-text-fill: #ecf0f1; -fx-font-size: 10;"/>
+            <Label text="F2 - Finalizar Venda"
+                   style="-fx-text-fill: #ecf0f1; -fx-font-size: 10;"/>
+            <Label text="ESC - Limpar"
+                   style="-fx-text-fill: #ecf0f1; -fx-font-size: 10;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="🕐 Sessão ativa"
+                   style="-fx-text-fill: #2ecc71; -fx-font-size: 10;"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>
+
